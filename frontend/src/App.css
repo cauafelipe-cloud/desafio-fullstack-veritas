@@ -1,0 +1,256 @@
+/* ===== Layout base ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 32px 24px 64px;
+  gap: 32px;
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  margin-bottom: 4px;
+}
+
+.header p {
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* ===== Formulário ===== */
+.task-form-container {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.task-form-container h2 {
+  text-align: left;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.task-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.task-form button[type='submit'] {
+  align-self: flex-start;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.task-form button[type='submit']:hover {
+  opacity: 0.9;
+}
+
+.task-form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-button {
+  align-self: flex-start;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.loading {
+  text-align: center;
+  color: var(--text);
+}
+
+/* ===== Kanban ===== */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.column {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 200px;
+  box-sizing: border-box;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.column-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.column-header span {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.task-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--text-h);
+  word-break: break-word;
+}
+
+.task-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.empty-column {
+  color: var(--text);
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ===== Ações das tarefas ===== */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.task-actions button,
+.move-actions button {
+  border: none;
+  border-radius: 5px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.task-actions button {
+  background: #e5e7eb;
+  color: #172b4d;
+}
+
+.task-actions button:hover {
+  background: #d1d5db;
+}
+
+.task-actions .delete-button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.task-actions .delete-button:hover {
+  background: #fecaca;
+}
+
+.move-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.move-actions button {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.move-actions button:hover {
+  background: #c7d2fe;
+}
+
+.cancel-button {
+  background: #6b7280 !important;
+  color: white;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}

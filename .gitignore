@@ -1,0 +1,26 @@
+﻿# Backend (Go)
+backend/*.exe
+backend/*.test
+backend/*.out
+backend/tasks.json
+
+# Frontend (Node/Vite)
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
